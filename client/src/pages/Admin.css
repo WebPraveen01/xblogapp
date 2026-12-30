@@ -1,0 +1,131 @@
+.admin-container {
+  min-height: calc(100vh - 70px);
+  padding: 30px 20px;
+  background: #111111;
+}
+
+.admin-header {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 16px;
+  background: #1e1e24;
+  border-radius: 6px 6px 0 0;
+}
+
+.admin-header h1 {
+  color: #b987ef;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.admin-table-wrapper {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
+  background: #1e1e24;
+  overflow-x: auto;
+  border-radius: 0 0 6px 6px;
+}
+
+.admin-posts-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.admin-posts-table th,
+.admin-posts-table td {
+  padding: 9px 7px;
+  text-align: left;
+  border: 1px solid #3a4146;
+}
+
+.admin-posts-table th {
+  background: #252a2e;
+  font-weight: 600;
+}
+
+.admin-posts-table td {
+  background: #202428;
+}
+
+.admin-actions {
+  white-space: nowrap;
+}
+
+.admin-view-button {
+  display: inline-block;
+  padding: 4px 7px;
+  margin-right: 5px;
+  color: #42bde8;
+  border: 1px solid #3689a8;
+  border-radius: 3px;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.admin-view-button:hover {
+  background: #263d48;
+}
+
+.admin-message {
+  max-width: 1100px;
+  margin: 20px auto;
+  color: #cccccc;
+}
+
+.admin-error {
+  max-width: 1100px;
+  margin: 20px auto;
+  color: #ff4d4f;
+}
+.admin-delete-button {
+  display: inline-block;
+  padding: 4px 7px;
+  margin-left: 5px;
+  color: #f080a0;
+  background: transparent;
+  border: 1px solid #c85c7c;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-delete-button:hover {
+  background: #482832;
+}
+
+.admin-delete-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-actions {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .admin-container {
+    padding: 20px 12px;
+  }
+
+  .admin-header {
+    padding: 15px 10px;
+  }
+
+  .admin-header h1 {
+    font-size: 18px;
+  }
+
+  .admin-table-wrapper {
+    padding: 0 10px 15px;
+  }
+
+  .admin-posts-table {
+    min-width: 650px;
+  }
+}

@@ -1,0 +1,98 @@
+.create-post-container {
+  min-height: calc(100vh - 70px);
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #121212;
+}
+
+.create-post-card {
+  width: 100%;
+  max-width: 700px;
+  padding: 30px;
+  background: #1e1e24;
+  border-radius: 12px;
+}
+
+.create-post-card h1 {
+  color: #a855f7;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.create-post-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.create-post-form-group label {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.create-post-form-group input,
+.create-post-form-group textarea {
+  width: 100%;
+  padding: 12px;
+  background: #292930;
+  border: 1px solid #44444e;
+  border-radius: 6px;
+  color: #ffffff;
+  font: inherit;
+  outline: none;
+}
+
+.create-post-form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.create-post-form-group input:focus,
+.create-post-form-group textarea:focus {
+  border-color: #a855f7;
+}
+
+.create-post-form-group input::placeholder,
+.create-post-form-group textarea::placeholder {
+  color: #92929c;
+}
+
+.create-post-card button {
+  width: 100%;
+  padding: 12px;
+  background: #9333ea;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.create-post-card button:hover {
+  background: #7e22ce;
+}
+
+.create-post-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.create-post-error {
+  color: #ff4d4f;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+  .create-post-container {
+    padding: 25px 15px;
+  }
+
+  .create-post-card {
+    padding: 22px 18px;
+  }
+}

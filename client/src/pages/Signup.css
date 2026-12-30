@@ -1,0 +1,95 @@
+
+.signup-container {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background-color: #121212;
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background-color: #1e1e1e;
+  border: 1px solid #333333;
+  border-radius: 8px;
+}
+
+.signup-card h1 {
+  margin-bottom: 25px;
+  color: #a855f7;
+  font-size: 28px;
+  text-align: center;
+}
+
+.signup-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.signup-form-group label {
+  color: #e5e5e5;
+  font-size: 14px;
+}
+.signup-error {
+  color: #ef4444;
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.signup-form-group input {
+  width: 100%;
+  padding: 11px 12px;
+  color: #ffffff;
+  background-color: #292929;
+  border: 1px solid #444444;
+  border-radius: 5px;
+  outline: none;
+  font-size: 14px;
+}
+
+.signup-form-group input:focus {
+  border-color: #a855f7;
+}
+
+.signup-button,
+.google-signup-button {
+  width: 100%;
+  padding: 11px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.signup-button {
+  background-color: #9333ea;
+}
+
+.google-signup-button {
+  background-color: #dc2626;
+}
+
+.signup-button:hover,
+.google-signup-button:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+  .signup-card {
+    padding: 24px 18px;
+  }
+
+  .signup-card h1 {
+    font-size: 24px;
+  }
+}

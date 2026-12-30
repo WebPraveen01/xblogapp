@@ -1,0 +1,92 @@
+.edit-post-container {
+  min-height: calc(100vh - 70px);
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #121212;
+}
+
+.edit-post-card {
+  width: 100%;
+  max-width: 700px;
+  padding: 30px;
+  background: #1e1e24;
+  border-radius: 12px;
+}
+
+.edit-post-card h1 {
+  color: #a855f7;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.edit-post-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.edit-post-form-group label {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.edit-post-form-group input,
+.edit-post-form-group textarea {
+  width: 100%;
+  padding: 12px;
+  background: #292930;
+  border: 1px solid #44444e;
+  border-radius: 6px;
+  color: #ffffff;
+  font: inherit;
+  outline: none;
+}
+
+.edit-post-form-group textarea {
+  resize: vertical;
+}
+
+.edit-post-form-group input:focus,
+.edit-post-form-group textarea:focus {
+  border-color: #a855f7;
+}
+
+.edit-post-card button {
+  width: 100%;
+  padding: 12px;
+  background: #9333ea;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edit-post-card button:hover {
+  background: #7e22ce;
+}
+
+.edit-post-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.edit-post-error {
+  color: #ff4d4f;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+  .edit-post-container {
+    padding: 25px 15px;
+  }
+
+  .edit-post-card {
+    padding: 22px 18px;
+  }
+}

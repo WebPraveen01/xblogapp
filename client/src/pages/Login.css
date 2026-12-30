@@ -1,0 +1,95 @@
+
+.login-container {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background-color: #121212;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background-color: #1e1e1e;
+  border: 1px solid #333333;
+  border-radius: 8px;
+}
+
+.login-card h1 {
+  margin-bottom: 25px;
+  color: #a855f7;
+  font-size: 28px;
+  text-align: center;
+}
+
+.login-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.login-form-group label {
+  color: #e5e5e5;
+  font-size: 14px;
+}
+
+.login-form-group input {
+  width: 100%;
+  padding: 11px 12px;
+  color: #ffffff;
+  background-color: #292929;
+  border: 1px solid #444444;
+  border-radius: 5px;
+  outline: none;
+  font-size: 14px;
+}
+
+.login-form-group input:focus {
+  border-color: #a855f7;
+}
+.login-error {
+  color: #ff4d4f;
+  font-size: 14px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.login-button,
+.google-login-button {
+  width: 100%;
+  padding: 11px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 5px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.login-button {
+  background-color: #9333ea;
+}
+
+.google-login-button {
+  background-color: #dc2626;
+}
+
+.login-button:hover,
+.google-login-button:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 24px 18px;
+  }
+
+  .login-card h1 {
+    font-size: 24px;
+  }
+}
