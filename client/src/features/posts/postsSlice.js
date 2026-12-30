@@ -35,8 +35,12 @@ const postSlice = createSlice({
       })
       .addCase(fetchPosts.fulfilled, (state, action) => {
         state.loading = false;
-        state.posts = action.payload.posts;
-        state.totalPosts = action.payload.TotalPosts;
+        state.posts = Array.isArray(action.payload)
+          ? action.payload
+          : action.payload.posts || [];
+        state.totalPosts = Array.isArray(action.payload)
+          ? action.payload.length
+          : action.payload.TotalPosts || action.payload.posts?.length || 0;
       })
       .addCase(fetchPosts.rejected, (state, action) => {
         state.loading = false;

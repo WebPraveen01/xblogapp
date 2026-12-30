@@ -70,10 +70,10 @@ const Dashboard = () => {
     return (
       <main className="dashboard-container">
         <div className="dashboard-header">
-          <h1>My Dashboard</h1>
+          <h1>My Posts</h1>
 
           <Link to="/create-post" className="create-post-button">
-            Create Post
+          + Create Post
           </Link>
         </div>
         {deleteError && <p className="dashboard-error">{deleteError}</p>}

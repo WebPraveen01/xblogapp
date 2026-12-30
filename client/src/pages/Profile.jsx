@@ -37,9 +37,11 @@ const Profile = () => {
         const postsResponse = await API.get("/users/me/posts");
 
         setTotalPosts(
-          postsResponse.data.TotalPosts ??
-            postsResponse.data.posts?.length ??
-            0,
+          Array.isArray(postsResponse.data)
+            ? postsResponse.data.length
+            : postsResponse.data.TotalPosts ??
+              postsResponse.data.posts?.length ??
+              0,
         );
       } catch (requestError) {
         setError(
@@ -151,7 +153,7 @@ const Profile = () => {
         <div className="profile-stats">
           <div className="profile-stat">
             <h3>{totalPosts}</h3>
-            <p>Total Posts</p>
+            <p>Total Posts: {totalPosts}</p>
           </div>
         </div>
         <form onSubmit={handleUpdateProfile} className="profile-edit-form">
