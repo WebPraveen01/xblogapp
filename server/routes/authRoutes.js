@@ -9,5 +9,6 @@ router.post("/login", loginUser);
 
 // Google authentication
 router.post("/google", googleAuth);
+router.post("/google-login", googleAuth);
 
 module.exports = router;

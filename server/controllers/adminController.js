@@ -40,6 +40,19 @@ const adminDeleteComment = async (req, res) => {
             });
         }
 
+        const comment = post.comments.id(comment_id);
+        if (!comment) {
+            return res.status(404).json({
+                message: "Comment not found"
+            });
+        }
+
+        if (comment.author.toString() !== req.user.id) {
+            return res.status(403).json({
+                message: "You are not authorized to delete this comment"
+            });
+        }
+
         post.comments.pull(comment_id);
 
         await post.save();

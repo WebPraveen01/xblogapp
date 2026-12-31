@@ -19,10 +19,7 @@ const createPost = async (req, res) => {
             author: req.user.id
         });
 
-        return res.status(201).json({
-            message: "Post created successfully",
-            post
-        });
+        return res.status(201).json(post);
 
     } catch (error) {
         console.error("Create post error:", error);
@@ -41,11 +38,7 @@ const getAllPosts = async (req, res) => {
 
         const TotalPosts = posts.length;
 
-        return res.status(200).json({
-            message: "Posts fetched successfully",
-            posts,
-            TotalPosts,
-        });
+        return res.status(200).json(posts);
 
     } catch (error) {
         console.error("Get posts error:", error);
@@ -59,16 +52,13 @@ const getAllPosts = async (req, res) => {
 const getPostById  =async(req,res)=>{
     try{
         const { id } = req.params;
-        const post = await Post.findById(id);
+        const post = await Post.findById(id).populate("author", "name avatar");
         if (!post) {
           return res.status(404).json({
             message: "Post not found",
           });
         }
-        return res.status(200).json({
-          message: "Post fetched successfully",
-          post,
-        });
+        return res.status(200).json(post);
 
     }catch(error){
         console.error("Get post error:", error);
@@ -105,10 +95,7 @@ const updatePost = async (req, res) => {
 
     await post.save();
 
-    return res.status(200).json({
-      message: "Post updated successfully",
-      post,
-    });
+    return res.status(200).json(post);
 
   } catch (error) {
     console.error("Update post error:", error);
@@ -164,8 +151,8 @@ const likePost  = async(req,res)=>{
         post.likes.push(req.user.id);
         await post.save();
         return res.status(200).json({
-          message: "Post liked successfully",
-          likesCount: post.likes.length,
+          message: "Post liked",
+          totalLikes: post.likes.length,
         });
   
     }catch(error){

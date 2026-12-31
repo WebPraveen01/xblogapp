@@ -157,11 +157,7 @@ const getMyPosts = async (req, res) => {
 
     const TotalPosts = posts.length;
 
-    return res.status(200).json({
-      message: "User posts fetched successfully",
-      posts,
-      TotalPosts,
-    });
+    return res.status(200).json(posts);
 
   } catch (error) {
     console.error("Get my posts error:", error);

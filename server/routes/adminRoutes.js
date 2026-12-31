@@ -14,7 +14,6 @@ router.delete(
 router.delete(
     "/:comment_id",
     authMiddleware,
-    roleMiddleware("admin"),
     adminDeleteComment
 );
 module.exports = router;

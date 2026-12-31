@@ -6,7 +6,7 @@ const firebaseAuth = require("../config/firebaseAdmin");
 
 const registerUser = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, avatar } = req.body;
 
     // Validate required fields
     if (!name || !email || !password) {
@@ -44,6 +44,7 @@ const registerUser = async (req, res) => {
       name: name.trim(),
       email: normalizedEmail,
       password: hashedPassword,
+      avatar: avatar || "",
     });
 
     // Generate JWT token
@@ -139,12 +140,42 @@ const loginUser = async (req, res) => {
 
 const googleAuth = async (req, res) => {
   try {
-    const { idToken } = req.body;
+    const { idToken, name, email, avatar } = req.body;
 
-    // Validate ID token
     if (!idToken) {
-      return res.status(400).json({
-        message: "Firebase ID token is required",
+      if (!name || !email) {
+        return res.status(400).json({
+          message: "Google profile name and email are required",
+        });
+      }
+
+      const normalizedEmail = email.trim().toLowerCase();
+      let user = await User.findOne({ email: normalizedEmail });
+
+      if (!user) {
+        user = await User.create({
+          name: name.trim(),
+          email: normalizedEmail,
+          avatar: avatar || "",
+        });
+      }
+
+      const token = jwt.sign(
+        { id: user._id },
+        process.env.JWT_SECRET,
+        { expiresIn: "1d" }
+      );
+
+      return res.status(200).json({
+        message: "Google login successful",
+        token,
+        user: {
+          id: user._id,
+          name: user.name,
+          email: user.email,
+          avatar: user.avatar,
+          role: user.role,
+        },
       });
     }
 

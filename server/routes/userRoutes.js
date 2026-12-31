@@ -16,7 +16,7 @@ router.get("/admin", authMiddleware, roleMiddleware("admin"), (req, res) => {
 
 // Keep /me before /:user_id
 router.get("/me", authMiddleware, getMyProfile);
-router.get("/:user_id", getUserById);
 router.put("/me", authMiddleware, updateMyProfile);
 router.get("/me/posts", authMiddleware, getMyPosts);
+router.get("/:user_id", getUserById);
 module.exports = router;
